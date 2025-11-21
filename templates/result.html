@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Detection Result</title>
+
+    <style>
+        body {
+            background: #e9eef5;
+            font-family: "Segoe UI", Arial, sans-serif;
+            text-align: center;
+            padding-top: 70px;
+            margin: 0;
+        }
+
+        .card {
+            width: 450px;
+            margin: auto;
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            margin-top: 10px;
+            color: #444;
+        }
+
+        .result-text {
+            font-size: 44px;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .normal { color: #1a8a3b; }
+        .stress { color: #d60000; }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #005ec7;
+        }
+
+        hr {
+            width: 80%;
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 18px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">Prediction Result</div>
+    <hr>
+
+    <div class="subtitle">
+        Emotion Detected: <b>{{ emotion }}</b>
+    </div>
+
+    <div id="stressBox" class="result-text"></div>
+
+    <button class="btn" onclick="window.location.href='/'">← Go Back</button>
+</div>
+
+<script>
+    const stress = "{{ stress }}";
+    const box = document.getElementById("stressBox");
+
+    if (stress.toLowerCase() === "stressed") {
+        box.innerHTML = "Stressed 😟";
+        box.classList.add("stress");
+    } else {
+        box.innerHTML = "Not Stressed 🙂";
+        box.classList.add("normal");
+    }
+</script>
+
+</body>
+</html>
